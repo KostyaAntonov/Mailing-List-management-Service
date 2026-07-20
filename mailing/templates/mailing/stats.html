@@ -1,0 +1,19 @@
+{% extends 'mailing/base.html' %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+<h2>Статистика рассылок</h2>
+<div class="row g-4 mt-3">
+    <div class="col-md-3"><div class="card text-bg-primary"><div class="card-body text-center">
+        <h5>Всего попыток</h5><p class="display-6">{{ total_attempts }}</p>
+    </div></div></div>
+    <div class="col-md-3"><div class="card text-bg-success"><div class="card-body text-center">
+        <h5>Успешных</h5><p class="display-6">{{ successful }}</p>
+    </div></div></div>
+    <div class="col-md-3"><div class="card text-bg-danger"><div class="card-body text-center">
+        <h5>Неуспешных</h5><p class="display-6">{{ failed }}</p>
+    </div></div></div>
+    <div class="col-md-3"><div class="card text-bg-info"><div class="card-body text-center">
+        <h5>Отправлено сообщений</h5><p class="display-6">{{ sent_messages }}</p>
+    </div></div></div>
+</div>
+{% endblock %}

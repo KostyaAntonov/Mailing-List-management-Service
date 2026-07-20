@@ -1,0 +1,31 @@
+{% extends 'mailing/base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1 class="mb-4">Главная страница</h1>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-bg-primary">
+            <div class="card-body text-center">
+                <h5>Всего рассылок</h5>
+                <p class="display-4">{{ total_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-success">
+            <div class="card-body text-center">
+                <h5>Активных рассылок</h5>
+                <p class="display-4">{{ active_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-bg-info">
+            <div class="card-body text-center">
+                <h5>Уникальных получателей</h5>
+                <p class="display-4">{{ unique_recipients }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

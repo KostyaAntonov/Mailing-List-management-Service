@@ -1,0 +1,14 @@
+{% extends 'mailing/base.html' %}
+{% block title %}{{ message.subject }}{% endblock %}
+{% block content %}
+<h2>{{ message.subject }}</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        <pre style="white-space: pre-wrap;">{{ message.body }}</pre>
+    </div>
+</div>
+<div class="mt-3">
+    <a href="{% url 'mailing:message_update' message.pk %}" class="btn btn-outline-secondary">Редактировать</a>
+    <a href="{% url 'mailing:message_list' %}" class="btn btn-outline-primary">Назад</a>
+</div>
+{% endblock %}

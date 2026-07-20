@@ -1,0 +1,25 @@
+{% extends 'mailing/base.html' %}
+{% block title %}Попытки отправки{% endblock %}
+{% block content %}
+<h2>История попыток отправки</h2>
+<table class="table table-striped mt-3">
+    <thead><tr><th>Дата</th><th>Получатель</th><th>Статус</th><th>Ответ сервера</th></tr></thead>
+    <tbody>
+        {% for attempt in attempts %}
+        <tr>
+            <td>{{ attempt.attempt_time|date:"d.m.Y H:i:s" }}</td>
+            <td>{{ attempt.recipient.email|default:"—" }}</td>
+            <td>
+                {% if attempt.status == 'success' %}<span class="badge bg-success">Успешно</span>
+                {% else %}<span class="badge bg-danger">Не успешно</span>{% endif %}
+            </td>
+            <td><small>{{ attempt.server_response|truncatewords:20 }}</small></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center">Нет попыток</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% include 'mailing/_pagination.html' %}
+<a href="{% url 'mailing:mailing_detail' view.kwargs.mailing_pk %}" class="btn btn-outline-primary mt-2">← Назад</a>
+{% endblock %}

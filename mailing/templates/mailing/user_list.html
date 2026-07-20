@@ -1,0 +1,25 @@
+{% extends 'mailing/base.html' %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h2>Пользователи сервиса</h2>
+<table class="table table-striped mt-3">
+    <thead><tr><th>Имя</th><th>Email</th><th>Активен</th><th>Действия</th></tr></thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{% if u.is_active %}✅{% else %}❌{% endif %}</td>
+            <td>
+                {% if u != request.user %}
+                <a href="{% url 'mailing:toggle_user_active' u.pk %}"
+                   class="btn btn-sm {% if u.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                    {% if u.is_active %}Заблокировать{% else %}Разблокировать{% endif %}
+                </a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
